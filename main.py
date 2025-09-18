@@ -10,6 +10,12 @@ from database import (
 from datetime import datetime, date, timedelta
 import calendar
 from config import TOKEN
+from keep_alive import keep_alive
+
+
+
+
+
 
 # Логирование
 logging.basicConfig(level=logging.INFO)
@@ -17,6 +23,11 @@ logger = logging.getLogger(__name__)
 
 bot = telebot.TeleBot(TOKEN)
 user_data = {}
+
+
+if __name__ == "__main__":
+    keep_alive()   # запускаем сервер для UptimeRobot
+    bot.polling(non_stop=True)
 
 # Главное меню 
 def main_menu():
